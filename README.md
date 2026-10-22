@@ -97,6 +97,11 @@ Click the gauge icon in the menu bar to:
 | `Config/` | Signing settings (`Signing.local.xcconfig` is yours and git-ignored) |
 | `project.yml` | XcodeGen spec; the `.xcodeproj` is generated from it |
 | `build.sh` | Generate, build, sign, install, launch |
+| `elgato-stream-deck-plugin/` | Stream Deck plugin showing the same usage on a key. See its [README](elgato-stream-deck-plugin/README.md) |
+
+## Stream Deck plugin
+
+There's also an Elgato Stream Deck plugin with a key each for session and weekly usage. Pressing a key opens this app's menu. It's a separate Node.js project and doesn't need Xcode. Setup is in [`elgato-stream-deck-plugin/README.md`](elgato-stream-deck-plugin/README.md).
 
 ## License
 

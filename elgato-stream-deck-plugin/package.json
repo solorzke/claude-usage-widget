@@ -1,0 +1,30 @@
+{
+  "name": "claude-usage-stream-deck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stream Deck plugin showing Claude plan usage (current session and weekly limits).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w --watch.onEnd=\"streamdeck restart com.solorzke.claude-usage\"",
+    "link": "streamdeck link com.solorzke.claude-usage.sdPlugin",
+    "validate": "streamdeck validate com.solorzke.claude-usage.sdPlugin",
+    "pack": "npm run build && streamdeck pack com.solorzke.claude-usage.sdPlugin --output dist --force"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "^3.0.3"
+  },
+  "devDependencies": {
+    "@elgato/cli": "^1.10.3",
+    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-terser": "^1.0.2",
+    "@rollup/plugin-typescript": "^12.3.1",
+    "@tsconfig/node20": "^20.1.10",
+    "@types/node": "~24.1.0",
+    "rollup": "^4.64.12",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3"
+  }
+}

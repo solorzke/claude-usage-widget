@@ -1,0 +1,61 @@
+{
+	"Name": "Claude Usage",
+	"Version": "0.3.0.0",
+	"Author": "solorzke",
+	"Actions": [
+		{
+			"Name": "Current Session",
+			"UUID": "com.solorzke.claude-usage.session",
+			"Icon": "imgs/actions/usage/icon",
+			"Tooltip": "Shows how much of your current Claude session you've used. Press to open the Claude Usage menu.",
+			"PropertyInspectorPath": "ui/session.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/actions/usage/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Weekly",
+			"UUID": "com.solorzke.claude-usage.weekly",
+			"Icon": "imgs/actions/usage/icon",
+			"Tooltip": "Shows how much of your weekly Claude limit you've used. Press to open the Claude Usage menu.",
+			"PropertyInspectorPath": "ui/weekly.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/actions/usage/key",
+					"ShowTitle": false
+				}
+			]
+		}
+	],
+	"Category": "Claude Usage",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Shows your Claude plan usage (current session and weekly limit) on Stream Deck keys. Unofficial; reads the login Claude Code stores in your Keychain.",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
+	"UUID": "com.solorzke.claude-usage"
+}

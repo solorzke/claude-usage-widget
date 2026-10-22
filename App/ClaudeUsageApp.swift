@@ -12,7 +12,7 @@ struct ClaudeUsageApp: App {
             MenuContent().environmentObject(model)
         } label: {
             HStack(spacing: 4) {
-                Image(systemName: "gauge.with.dots.needle.33percent")
+                Image(nsImage: SparkIcon.menuBar)
                 if model.showPercentInMenuBar, let first = model.snapshot?.limits.first {
                     Text("\(Int(first.percent(at: .now).rounded()))%")
                 }
