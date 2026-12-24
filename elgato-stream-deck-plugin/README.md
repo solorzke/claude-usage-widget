@@ -46,13 +46,13 @@ Usage numbers work without either permission. Only the press action needs them.
 - Each key shows a label above one large percentage. The label defaults to **Current** or **Weekly**. Change it with **Label** in the key's settings. The plugin draws the label itself so it can sit a little in from the top edge, so leave Stream Deck's own title field empty.
 - The key changes color as usage climbs: dark below 70%, **yellow with black text** from 70–79%, and **red with white text** from 80%. Thresholds use the rounded number shown, so 79.6% shows as 80% and turns red.
 - **Check every** (1, 2, 5, 10, 15, 30, or 60 minutes) is also in the key's settings. If keys disagree, the fastest one wins.
-- When a window's reset time passes, the key shows 0% until the next check confirms it.
+- When a window's reset time passes, the key shows 0% until the next check confirms it. If checks are failing at that point, the key shows the error (e.g. **"Sign in"**) instead, because the real usage is unknown.
 
 ## Troubleshooting
 
 - **Orange dot in the corner**: the last check failed, so the number is from the previous successful check. Press the key to retry.
 - **"Login expired"**: Claude Code's login token lasts a few hours and is renewed whenever you use Claude Code. Run any Claude Code command and the key recovers on the next check.
-- **"Sign in"**: no Claude Code login was found. Run `claude` and sign in.
+- **"Sign in"**: no Claude Code login was found. Run `claude` and sign in. The plugin log line says why (the `security` exit code and error). If it reports `SecKeychainSearchCreateFromAttributes: One or more parameters passed to a function were not valid` while `security find-generic-password -s "Claude Code-credentials"` works in Terminal, Stream Deck has lost its Keychain access: quit and reopen Stream Deck.
 - **Key shows a warning triangle on press**: the menu bar app couldn't be opened. Check the Accessibility permission above, and that **Claude Usage.app** is installed.
 - **Numbers look wrong or the key breaks after an update.** The usage endpoint is undocumented and may change. Parsing lives in `src/usage-client.ts`.
 - **Logs**: `com.solorzke.claude-usage.sdPlugin/logs/` and `~/Library/Logs/ElgatoStreamDeck/StreamDeck.log`.

@@ -22,11 +22,14 @@ const VALUE_Y = 106;
  * The label is drawn here rather than as the Stream Deck title, whose top position sits too close to the edge.
  */
 export function renderKey(label: string, limit: UsageLimit | undefined, hasData: boolean, error: UsageError | undefined, now = new Date()): string {
-	const percent = limit ? Math.round(percentAt(limit, now)) : undefined;
+	// When checks are failing and the cached window has already reset, the real usage is unknown.
+	// Show the error instead of a 0% that looks like a real reading.
+	const unknown = error !== undefined && limit?.resetsAt !== undefined && limit.resetsAt <= now;
+	const percent = limit && !unknown ? Math.round(percentAt(limit, now)) : undefined;
 	const theme = themeFor(percent);
 
 	let body = text(label, LABEL_Y, 20, theme.muted, 600);
-	if (!hasData) {
+	if (!hasData || unknown) {
 		body += text(error ? error.label : "…", VALUE_Y - 10, 18, error ? RED : theme.muted);
 	} else if (percent === undefined) {
 		body += text("—", VALUE_Y, 56, theme.muted);
@@ -35,7 +38,7 @@ export function renderKey(label: string, limit: UsageLimit | undefined, hasData:
 			+ `<tspan font-size="56">${percent}</tspan><tspan font-size="30">%</tspan></text>`;
 	}
 	// A stale-data dot when the last check failed but older numbers are still on screen.
-	if (hasData && error) body += `<circle cx="132" cy="132" r="6" fill="${theme === DEFAULT ? ORANGE : theme.text}"/>`;
+	if (hasData && error && !unknown) body += `<circle cx="132" cy="132" r="6" fill="${theme === DEFAULT ? ORANGE : theme.text}"/>`;
 
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">`
 		+ `<rect width="${SIZE}" height="${SIZE}" fill="${theme.bg}"/>${body}</svg>`;

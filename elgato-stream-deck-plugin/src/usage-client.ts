@@ -50,17 +50,37 @@ export async function fetchUsage(): Promise<UsageSnapshot> {
  */
 async function readToken(): Promise<string> {
 	let oauth: { accessToken?: unknown; expiresAt?: unknown } | undefined;
+	let detail = "";
 	try {
 		const { stdout } = await run("/usr/bin/security", ["find-generic-password", "-s", "Claude Code-credentials", "-w"]);
-		oauth = JSON.parse(stdout).claudeAiOauth;
-	} catch {
-		// Missing item or unreadable JSON both mean there is no usable login.
+		try {
+			oauth = JSON.parse(stdout).claudeAiOauth;
+		} catch {
+			detail = "keychain item is not JSON";
+		}
+		if (!oauth && !detail) detail = "keychain item has no claudeAiOauth entry";
+	} catch (err) {
+		// Missing item, or a Keychain the process can't reach. Keep security's own error (never stdout,
+		// which holds the token) so the log says which one it was.
+		detail = securityError(err);
 	}
 	if (typeof oauth?.accessToken !== "string") {
-		throw new UsageError("No Claude Code login found. Run `claude` and sign in.", "Sign in");
+		const reason = detail ? ` (${detail})` : "";
+		throw new UsageError(`No Claude Code login found. Run \`claude\` and sign in.${reason}`, "Sign in");
 	}
 	if (typeof oauth.expiresAt === "number" && oauth.expiresAt < Date.now()) throw expired();
 	return oauth.accessToken;
+}
+
+/** `security` exit code plus its stderr lines, e.g. "exit 44: SecKeychainSearchCopyNext: The specified item could not be found…". */
+function securityError(err: unknown): string {
+	const { code, stderr } = (err ?? {}) as { code?: unknown; stderr?: unknown };
+	const lines = String(stderr ?? "")
+		.split("\n")
+		.map((line) => line.replace(/^security:\s*/, "").trim())
+		.filter(Boolean);
+	const exit = code === undefined ? "security failed" : `security exit ${String(code)}`;
+	return lines.length ? `${exit}: ${lines.join(" / ")}` : exit;
 }
 
 function expired(): UsageError {
